@@ -2,6 +2,8 @@ import { app } from "./app.js";
 import { sequelize } from "./config/database.js";
 import { env } from "./config/env.js";
 import { defineAssociations } from "./models/associations.js";
+import { sessionStore } from "./config/session.js";
+
 
 // Import models so Sequelize registers them.
 import "./modules/bicycles/bicycle.model.js";
@@ -18,7 +20,7 @@ async function startServer() {
 
     await sequelize.authenticate();
 
-    console.log("MySQL connection established.");
+    console.log("PostgreSQL connection established.");
 
     // Synchronize the models with the database.
     await sequelize.sync();
@@ -29,6 +31,8 @@ async function startServer() {
     // });
 
     console.log("Models synchronized.");
+
+    await sessionStore.sync();
 
     app.listen(env.PORT, () => {
       console.log(
