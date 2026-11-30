@@ -20,6 +20,8 @@ export const env = {
   JWT_SECRET: process.env.JWT_SECRET || "A_VERY_LARGE_AND_SECRET_KEY",
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "1h",
 
+  SESSION_SECRET: process.env.SESSION_SECRET || "A_VERY_LARGE_AND_SECRET_KEY",
+
   DB_DIALECT: process.env.DB_DIALECT || "mysql",
   DB_HOST: process.env.DB_HOST || "localhost",
   DB_PORT: Number(process.env.DB_PORT) || 3306,

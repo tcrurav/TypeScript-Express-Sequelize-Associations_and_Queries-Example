@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import apiRouter from "./routes/index.js";
 import webRouter from "./routes/web.js";
 
+import { sessionMiddleware } from "./config/session.js";
+
 import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 
@@ -28,7 +30,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api", apiRouter);
-app.use("/", webRouter);
+app.use("/", sessionMiddleware, webRouter);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
