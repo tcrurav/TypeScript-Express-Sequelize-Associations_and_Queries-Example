@@ -13,12 +13,12 @@
 
     <form action="/brands/<%= brand.id %>" method="POST">
 
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
         <label for="name">Nombre:</label>
         <input type="text" id="name" name="name" value="<%= brand.name %>" required>
 
-        <button type="submit">
-            Actualizar
-        </button>
+        <button type="submit">Actualizar</button>
 
     </form>
 
