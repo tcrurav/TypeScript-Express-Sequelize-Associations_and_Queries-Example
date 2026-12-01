@@ -8,8 +8,13 @@ http:
   url: http://localhost:3000/api/auth/login
   auth:
     type: basic
-    username: julio
+    username: tiburcio
     password: mysecret
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("token", res.body.token);
 
 settings:
   encodeUrl: true

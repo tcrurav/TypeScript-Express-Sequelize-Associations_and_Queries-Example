@@ -3,14 +3,11 @@ const path = require("node:path");
 const dotenv = require("dotenv");
 
 function getConfig(environment) {
-    let variables;
-
-    if (environment === "production") {
-        variables = process.env;
-    } else {
-        const envPath = path.resolve(__dirname, "..", `.env.${environment}`);
-        variables = dotenv.parse(fs.readFileSync(envPath));
-    }
+    const envPath = path.resolve(__dirname, "..", `.env.${environment}`);
+    const fileVariables = environment !== "production" && fs.existsSync(envPath)
+        ? dotenv.parse(fs.readFileSync(envPath))
+        : {};
+    const variables = { ...fileVariables, ...process.env };
 
     return {
         username: variables.DB_USER,

@@ -4,6 +4,11 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    watch: {
+      usePolling: process.env.VITE_USE_POLLING === 'true'
+    }
+  },
   plugins: [
     react(),
     tailwindcss()

@@ -12,6 +12,10 @@ import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 export const app = express();
 
+if (process.env.TRUST_PROXY === "1") {
+  app.set("trust proxy", 1);
+}
+
 app.use(express.urlencoded({ extended: true }));
 app.set("view engine", "ejs");
 app.set(

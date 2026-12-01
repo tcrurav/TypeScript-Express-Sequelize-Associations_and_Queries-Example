@@ -28,10 +28,11 @@ http:
         type: file
         value:
           - C:\Users\tibur\Downloads\rutas-ebike-1.webp
-        contentType: image/webp
+          - C:\Users\tibur\Pictures\Screenshots\Captura de pantalla 2026-11-29 192143.png
+        contentType: multipart/mixed
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTM0MjU5MTIsImV4cCI6MTc5MzQyOTUxMiwiYXVkIjoiYmljeWNsZS1zaG9wLWNsaWVudCIsImlzcyI6ImJpY3ljbGUtc2hvcC1hcGkiLCJzdWIiOiIyIn0.YAnkvwxgdgZIpNVx184zc3tBjs0S-aMy5-vIfInJ9WU
+    token: "{{token}}"
 
 settings:
   encodeUrl: true

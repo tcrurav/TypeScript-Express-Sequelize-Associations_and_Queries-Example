@@ -1,0 +1,42 @@
+name: bicycle-shop-prod
+
+services:
+  db:
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD in .env.production}
+    restart: unless-stopped
+
+  migrate:
+    environment:
+      NODE_ENV: production
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?Define SEED_ADMIN_PASSWORD in .env.production}
+
+  backend:
+    environment:
+      NODE_ENV: production
+      TRUST_PROXY: "1"
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET in .env.production}
+      SESSION_SECRET: ${SESSION_SECRET:?Define SESSION_SECRET in .env.production}
+    restart: unless-stopped
+
+  caddy:
+    build:
+      context: ./frontend
+      target: production
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Define SITE_DOMAIN in .env.production}
+      ACME_EMAIL: ${ACME_EMAIL:?Define ACME_EMAIL in .env.production}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:

@@ -21,7 +21,13 @@ It contains:
     - Sequelize models for each table with relationships.
     - Sequelize queries for CRUD operations, and eager loading for related data.
 
-## Getting Started
+## Docker
+
+In Windows, start Docker Desktop and run `docker compose up --build -d` from the root. Open http://localhost:5173.
+
+The [Docker and IsardVDI Guide](docs/docker-isard.md) covers deployment via bastion with Caddy and automatic HTTPS, checks, and practice for students.
+
+## Getting Started without Docker
 
 These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
 
