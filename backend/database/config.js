@@ -9,7 +9,10 @@ function getConfig(environment) {
         variables = process.env;
     } else {
         const envPath = path.resolve(__dirname, "..", `.env.${environment}`);
-        variables = dotenv.parse(fs.readFileSync(envPath));
+        // variables = dotenv.parse(fs.readFileSync(envPath));
+        variables = fs.existsSync(envPath)
+            ? dotenv.parse(fs.readFileSync(envPath))
+            : {};
     }
 
     return {
@@ -21,7 +24,8 @@ function getConfig(environment) {
         dialect: variables.DB_DIALECT,
         logging: false,
         migrationStorage: "sequelize",
-        seederStorage: "sequelize" };
+        seederStorage: "sequelize"
+    };
 }
 
 module.exports = {

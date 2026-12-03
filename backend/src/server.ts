@@ -23,7 +23,7 @@ async function startServer() {
     console.log("PostgreSQL connection established.");
 
     // Synchronize the models with the database.
-    await sequelize.sync();
+    // await sequelize.sync();
 
     // Drop tables and Recreate everything.
     // await sequelize.sync({ force: true }).then(() => {
