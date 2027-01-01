@@ -9,6 +9,7 @@ function getConfig(environment) {
         variables = process.env;
     } else {
         const envPath = path.resolve(__dirname, "..", `.env.${environment}`);
+
         variables = dotenv.parse(fs.readFileSync(envPath));
     }
 
@@ -17,15 +18,16 @@ function getConfig(environment) {
         password: variables.DB_PASSWORD ?? "",
         database: variables.DB_NAME,
         host: variables.DB_HOST,
-        port: Number(variables.DB_PORT ?? 3306),
+        port: Number(variables.DB_PORT ?? 5432),
         dialect: variables.DB_DIALECT,
         logging: false,
         migrationStorage: "sequelize",
-        seederStorage: "sequelize" };
+        seederStorage: "sequelize"
+    };
 }
 
+const environment = process.env.NODE_ENV || "development";
+
 module.exports = {
-    development: getConfig("development"),
-    test: getConfig("test"),
-    production: getConfig("production")
+    [environment]: getConfig(environment)
 };
