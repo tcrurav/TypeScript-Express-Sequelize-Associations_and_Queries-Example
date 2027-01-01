@@ -28,7 +28,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api", apiRouter);
-app.use("/", webRouter);
+app.use("/web", webRouter);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);

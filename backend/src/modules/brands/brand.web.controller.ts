@@ -3,7 +3,7 @@ import { BrandService } from "./brand.service.js";
 
 export class BrandWebController {
 
-  // GET /brands
+  // GET /web/brands
   static async index(req: Request, res: Response, next: NextFunction) {
     try {
       const brands = await BrandService.findAll();
@@ -14,7 +14,7 @@ export class BrandWebController {
     }
   }
 
-  // GET /brands/:id
+  // GET /web/brands/:id
   static async show(req: Request, res: Response, next: NextFunction) {
     try {
       const id = Number(req.params.id);
@@ -31,14 +31,13 @@ export class BrandWebController {
     }
   }
 
-  // GET /brands/create
+  // GET /web/brands/create
   static create(req: Request, res: Response) {
     res.render("brands/create");
   }
 
-  // POST /brands
-  static async store(req: Request, res: Response, next: NextFunction
-  ) {
+  // POST /web/brands
+  static async store(req: Request, res: Response, next: NextFunction) {
     try {
       const { name } = req.body;
 
@@ -51,13 +50,13 @@ export class BrandWebController {
         name: name.trim()
       });
 
-      res.redirect("/brands");
+      res.redirect("/web/brands");
     } catch (error) {
       next(error);
     }
   }
 
-  // GET /brands/:id/edit
+  // GET /web/brands/:id/edit
   static async edit(req: Request, res: Response, next: NextFunction) {
     try {
       const id = Number(req.params.id);
@@ -74,7 +73,7 @@ export class BrandWebController {
     }
   }
 
-  // POST /brands/:id
+  // POST /web/brands/:id
   static async update(req: Request, res: Response, next: NextFunction) {
     try {
       const id = Number(req.params.id);
@@ -94,13 +93,13 @@ export class BrandWebController {
 
       await BrandService.update(brand, { name: name.trim() });
 
-      res.redirect("/brands");
+      res.redirect("/web/brands");
     } catch (error) {
       next(error);
     }
   }
 
-  // POST /brands/:id/delete
+  // POST /web/brands/:id/delete
   static async destroy(req: Request, res: Response, next: NextFunction) {
     try {
       const id = Number(req.params.id);
@@ -113,7 +112,7 @@ export class BrandWebController {
 
       await BrandService.delete(brand);
 
-      res.redirect("/brands");
+      res.redirect("/web/brands");
     } catch (error) {
       next(error);
     }
