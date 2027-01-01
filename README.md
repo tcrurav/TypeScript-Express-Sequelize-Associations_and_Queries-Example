@@ -21,6 +21,31 @@ It contains:
     - Sequelize models for each table with relationships.
     - Sequelize queries for CRUD operations, and eager loading for related data.
 
+## Running with Docker Compose
+
+### 1. Configure the environment
+
+From the project root, copy `.env.example` to `.env`. If `.env` already exists, edit it in place.
+Generate a different strong, random value for each of `JWT_SECRET`, `SESSION_SECRET`, and `DB_PASSWORD`. Keep `.env` out of version control.
+
+### 2. Build and start the application
+
+For the first run, execute these commands in order from the project root. They build the images, wait for PostgreSQL to be ready, apply the migrations, load the initial data, and start all services.
+
+```sh
+docker compose build
+docker compose up -d --wait db
+docker compose run --rm backend npm run db:migrate
+docker compose run --rm backend npm run db:seed
+docker compose up -d
+```
+
+### 3. Open the application
+
+With the default settings, open [http://localhost](http://localhost).
+
+For HTTPS in production, point your domain to the server and make sure ports 80 and 443 are publicly accessible. In `.env`, replace `SITE_ADDRESS=:80` with your domain, for example `SITE_ADDRESS=shop.example.com`. Run `docker compose up -d` to apply the change. Caddy manages HTTPS automatically. In this example, the application is available at `https://shop.example.com`.
+
 ## Getting Started
 
 These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
